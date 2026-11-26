@@ -8,11 +8,15 @@ import 'package:vocabapp/page/splash_page.dart';
 import 'package:vocabapp/page/TestList.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:vocabapp/data/vocab_repository.dart';
 
 
 Future main() async {
   usePathUrlStrategy();
+  // Pass these with --dart-define, see README.
   await Supabase.initialize(
+    url: const String.fromEnvironment('SUPABASE_URL'),
+    anonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
   );
 
   runApp(MaterialApp(
@@ -30,6 +34,7 @@ Future main() async {
   ));
 }
 final supabase = Supabase.instance.client;
+final vocabRepository = VocabRepository(supabase);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

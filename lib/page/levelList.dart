@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:vocabapp/helpers/utils.dart';
+import 'package:vocabapp/model/level.dart';
 import 'package:vocabapp/main.dart';
 import 'package:vocabapp/page/lessonList.dart';
 import 'dart:async';
@@ -13,7 +13,7 @@ class LevelList extends StatelessWidget {
 
   late final StreamSubscription<AuthState> _authSubscription;
 
-  var levels = Utils.getLevels();
+  final Future<List<Level>> levelsFuture = vocabRepository.getLevels();
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,17 @@ class LevelList extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Levels"),
       ),
-      body: Center(
+      body: FutureBuilder<List<Level>>(
+        future: levelsFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(child: Text("Could not load levels: ${snapshot.error}"));
+          }
+          final levels = snapshot.data!;
+          return Center(
         child: Padding(
           padding: const EdgeInsets.all(10.0),
           child: GridView.builder(
@@ -61,6 +71,8 @@ class LevelList extends StatelessWidget {
                             levels[index].color)));
               }),
         ),
+      );
+        },
       ),
     );
   }

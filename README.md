@@ -36,7 +36,19 @@ flutter pub get
 flutter run
 ```
 
-Login and registration need a Supabase project. Add your own project URL and anon key where Supabase is initialised in `lib/main.dart`.
+## Supabase setup
+
+The app stores the vocabulary and each user's progress (wrong words, test results) in Supabase, protected by row level security.
+
+1. Create a Supabase project.
+2. In the SQL editor, run `supabase/migrations/20261126160000_init_vocab_schema.sql`, then `supabase/seed.sql` (it is generated from the old hardcoded data with `python3 tools/generate_seed.py`).
+3. Run the app with your project URL and anon key:
+
+```
+flutter run --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
+```
+
+The anon key is meant to be public. Never put the service role key in the app.
 
 ## Run the tests
 

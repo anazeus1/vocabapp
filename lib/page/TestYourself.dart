@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:vocabapp/model/lesson.dart';
 import 'package:vocabapp/model/Test.dart';
+import 'package:vocabapp/model/worte.dart';
 
+import 'package:vocabapp/main.dart';
 import 'package:vocabapp/page/wrongWords.dart';
 
 // ignore: must_be_immutable
@@ -40,6 +42,14 @@ class _TestYourselfState extends State<TestYourself> {
           backgroundColor: lessonColor,
         ),
         body: buildContent(words));
+  }
+
+  void _saveWrongWord(Word word) {
+    final id = word.id;
+    if (id == null) return;
+    vocabRepository.addWrongWord(id).catchError((Object e) {
+      debugPrint("Could not save wrong word: $e");
+    });
   }
 
   Widget buildContent(words) {
@@ -97,6 +107,7 @@ class _TestYourselfState extends State<TestYourself> {
                       } else {
                         colorGerman = Colors.red;
                         wrongWords.add(words[counter]);
+                        _saveWrongWord(words[counter]);
                       }
                     });
                   },
@@ -113,6 +124,7 @@ class _TestYourselfState extends State<TestYourself> {
                       setState(() {
                         if (guess.text == "") {
                           wrongWords.add(words[counter]);
+                        _saveWrongWord(words[counter]);
                         }
                         print(counter);
                         if (test == "Plural" || test == "Artikel") {
