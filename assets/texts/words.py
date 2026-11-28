@@ -1,11 +1,16 @@
-from gettext import translation
+"""Turn a German word list (assets/texts/post.txt) into Dart Word(...) lines.
+
+Usage: python3 words.py path/to/post.txt
+"""
+import sys
+
 from translate import Translator
 
 
-def transformToList():
+def transformToList(path):
     translator = Translator(from_lang="de", to_lang="en")
 
-    f = open(r"C:\Users\main laptop\programation\\Algorithm Toolbox\week1_programming_challenges\2_maximum_pairwise_product\post.txt", "r")
+    f = open(path, "r", encoding="utf-8")
     words = []
     nouns = []
     verbs = []
@@ -37,5 +42,8 @@ def convertToClass(words):
             word[3], word[0], word[1], word[2]))
 
 
-a, b = transformToList()
-print(a, b)
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("usage: python3 words.py path/to/post.txt")
+    a, b = transformToList(sys.argv[1])
+    print(a, b)
