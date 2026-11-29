@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:vocabapp/page/login_page.dart';
-import 'package:vocabapp/page/TestList.dart';
 import 'package:vocabapp/page/levelList.dart';
 import 'package:vocabapp/page/register_page.dart';
 import 'package:vocabapp/page/forgot_pasword_page.dart';
-import 'package:vocabapp/page/splash_page.dart';
-import 'package:vocabapp/page/TestList.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
