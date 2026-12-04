@@ -26,7 +26,6 @@ class _TestYourselfState extends State<TestYourself> {
 
   late int numberOfWords = words.length;
   int counter = 0;
-  late int lastcounter;
 
   final guess = TextEditingController();
   String germanWord = "";
@@ -85,13 +84,7 @@ class _TestYourselfState extends State<TestYourself> {
                 child: ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      if ((test == "Wortschatz")) {
-                        germanWord = words[counter].german;
-                      } else if (words[counter].type == "Verb") {
-                        germanWord = words[counter].german;
-                      } else {
-                        germanWord = words[counter].german;
-                      }
+                      germanWord = words[counter].german;
                       if (germanWord == guess.text) {
                         colorGerman = Colors.green;
                       } else {
@@ -114,24 +107,17 @@ class _TestYourselfState extends State<TestYourself> {
                         if (guess.text == "") {
                           wrongWords.add(words[counter]);
                         }
-                        print(counter);
+                        counter = counter + 1;
                         if (test == "Plural" || test == "Artikel") {
-                          while (words[counter].type != "Noun") {
-                            print(counter);
+                          while (counter < words.length &&
+                              words[counter].type != "Noun") {
                             counter = counter + 1;
-                            lastcounter = counter;
-                          }
-                          print(lastcounter);
-                          if (lastcounter == counter) {
-                            counter = counter + 1;
-                            lastcounter = counter;
                           }
                         } else if (test == "Konjugation") {
-                          while (words[counter].type != "Verb") {
+                          while (counter < words.length &&
+                              words[counter].type != "Verb") {
                             counter = counter + 1;
                           }
-                        } else {
-                          counter = counter + 1;
                         }
 
                         germanWord = "";
