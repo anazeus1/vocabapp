@@ -66,15 +66,6 @@ class WordList extends StatelessWidget {
     BuildContext context,
     Word word,
   ) {
-    String? text;
-
-    if (word.type == "Noun") {
-      text = word.article + " " + word.german + " | die " + word.plural;
-    } else if (word.type == "Verb") {
-      text = word.german + " | " + word.article + " " + word.plural;
-    } else {
-      text = word.german;
-    }
     return Card(
       color: Colors.white,
       child: ExpansionTile(
@@ -83,7 +74,7 @@ class WordList extends StatelessWidget {
             word.english,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
-          trailing: Text(text)),
+          trailing: Text(word.displayText)),
     );
   }
 }
