@@ -9,7 +9,6 @@ class TestList extends StatelessWidget {
   Lesson selectedLesson;
 
   TestList({required this.lessonColor, required this.selectedLesson});
-  late var words = selectedLesson.words;
 
   List<String> tests = ["Wortschatz", "Artikel", "Plural", "Konjugation"];
 
