@@ -15,7 +15,7 @@ Future main() async {
   runApp(MaterialApp(
     home: LoginPage(),
     theme: ThemeData(
-      scaffoldBackgroundColor: Colors.blue[150],
+      scaffoldBackgroundColor: Colors.blue[100],
     ),
     routes: <String, WidgetBuilder> {
       '/login': (BuildContext context) =>  LoginPage(),
@@ -27,15 +27,6 @@ Future main() async {
   ));
 }
 final supabase = Supabase.instance.client;
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(title: 'Supabase Flutter');
-  }
-}
 
 extension ContextExtension on BuildContext {
   void showSnackBar(String message, {bool isError = false}) {
