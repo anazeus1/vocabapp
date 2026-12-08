@@ -67,7 +67,7 @@ class _LoginPageState extends State<LoginPage> {
     catch(error){
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text("Error.Pleae retry later"),
+            content: const Text("Error. Please retry later"),
             backgroundColor:Theme.of(context).colorScheme.error ,
           )
       );
@@ -86,11 +86,6 @@ class _LoginPageState extends State<LoginPage> {
 
     });
   }
-
-  void resetPasswordForEmail(){
-
-  }
-
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _emailController,
                   decoration: InputDecoration(
-                    labelText: "Email or phone number",
+                    labelText: "Email",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
