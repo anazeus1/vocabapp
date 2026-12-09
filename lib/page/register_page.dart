@@ -13,15 +13,22 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final _emailController  =TextEditingController();
   final _passwordController  =TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
   Future<void> signUp() async {
+    if (_passwordController.text != _confirmPasswordController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Passwords do not match")));
+      return;
+    }
     try{
       await supabase.auth.signUp(
           email: _emailController.text.trim(),
@@ -29,7 +36,7 @@ class _RegisterPageState extends State<RegisterPage> {
       );
       if(mounted){
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("registration successful")));
+            const SnackBar(content: Text("Registration successful")));
       }
     }on AuthException catch(e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -41,16 +48,11 @@ class _RegisterPageState extends State<RegisterPage> {
     catch(e){
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text("error.try again later"),
+            content: const Text("Error. Please try again later"),
             backgroundColor: Theme.of(context).colorScheme.error,
           ));
 
     }
-
-
-  }
-
-  void snackMessage(String text){
 
 
   }
@@ -99,7 +101,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             const SizedBox(height: 8),
             TextField(
-              controller: _passwordController,
+              controller: _confirmPasswordController,
               decoration: InputDecoration(
                 labelText: 'Confirm password',),
                 obscureText: true,
