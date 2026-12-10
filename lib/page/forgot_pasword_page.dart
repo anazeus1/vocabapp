@@ -12,14 +12,13 @@ class ForgotPasswordPage extends StatefulWidget {
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
    final _emailController =TextEditingController();
-   late final StreamSubscription<AuthState> _authSubscription;
 
    Future<void> resetPassword() async {
      try{
        await supabase.auth.resetPasswordForEmail(_emailController.text.trim(),redirectTo: "io.supabase.flutterquickstart://reset-callback/");
        ScaffoldMessenger.of(context).showSnackBar(
            SnackBar(
-             content: Text("check inbox"),
+             content: Text("Check your inbox"),
          
            ));
      }
@@ -34,25 +33,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
      catch(error){
        ScaffoldMessenger.of(context).showSnackBar(
            SnackBar(
-             content: const Text("Error.Please retry later"),
+             content: const Text("Error. Please retry later"),
              backgroundColor:Theme.of(context).colorScheme.error ,
            )
        );
      }
    }
-   //listener for login event
-   Future<void> _authChange() async{
-     _authSubscription=supabase.auth.onAuthStateChange.listen((event){
-
-       final session =event.session;
-       if(session!=null){
-         Navigator.of(context).pushReplacementNamed("/level_list");
-       }
-     });
-   }
-
-
-
    @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,7 +56,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   onPressed:resetPassword,
                   child: Text("send link")),
               TextButton(
-                  onPressed:(){},
+                  onPressed:(){Navigator.of(context).pop();},
                   child: Text("cancel"))
             ],)
 
