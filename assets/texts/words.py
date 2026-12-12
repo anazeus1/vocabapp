@@ -1,4 +1,4 @@
-"""Turn a German word list (assets/texts/post.txt) into Dart Word(...) lines.
+"""Print translated noun and verb lists from a German vocabulary file.
 
 Usage: python3 words.py path/to/post.txt
 """
@@ -10,29 +10,19 @@ from translate import Translator
 def transformToList(path):
     translator = Translator(from_lang="de", to_lang="en")
 
-    f = open(path, "r", encoding="utf-8")
-    words = []
     nouns = []
     verbs = []
-    o = "&"
-    while(o):
-        o = f.readline()
-        line = o.split(" ")
-        result = map(remove, line)
-        words = list(result)
-        translation = translator.translate(words[0])
-        words.append(translation)
-        if(words[0][0].isupper()):
-            nouns.append(words)
-        else:
-            verbs.append(words)
-    return nouns, words
-
-
-def remove(word):
-    a = word.replace(",", "")
-    b = a.replace("\n", "")
-    return b
+    with open(path, "r", encoding="utf-8") as source:
+        for line in source:
+            words = [part.replace(",", "") for part in line.split()]
+            if not words or not words[0]:
+                continue
+            words.append(translator.translate(words[0]))
+            if words[0][0].isupper():
+                nouns.append(words)
+            else:
+                verbs.append(words)
+    return nouns, verbs
 
 
 def convertToClass(words):
@@ -45,5 +35,5 @@ def convertToClass(words):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("usage: python3 words.py path/to/post.txt")
-    a, b = transformToList(sys.argv[1])
-    print(a, b)
+    nouns, verbs = transformToList(sys.argv[1])
+    print(nouns, verbs)
