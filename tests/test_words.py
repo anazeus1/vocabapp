@@ -1,0 +1,55 @@
+"""Offline regression tests for the vocabulary conversion helper."""
+
+import importlib.util
+from pathlib import Path
+import sys
+import tempfile
+from types import ModuleType
+import unittest
+from unittest.mock import Mock, patch
+
+
+HELPER = Path(__file__).resolve().parents[1] / "assets" / "texts" / "words.py"
+
+
+class TransformToListTests(unittest.TestCase):
+    def setUp(self):
+        translate = ModuleType("translate")
+        self.translator = Mock()
+        self.translator.translate.side_effect = lambda word: f"en:{word}"
+        translate.Translator = Mock(return_value=self.translator)
+        spec = importlib.util.spec_from_file_location("vocab_words_helper", HELPER)
+        self.helper = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {"translate": translate}):
+            spec.loader.exec_module(self.helper)
+        self.translator_factory = translate.Translator
+
+    def transform(self, text):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "words.txt"
+            source.write_text(text, encoding="utf-8")
+            return self.helper.transformToList(source)
+
+    def test_blank_input_has_no_words_or_translation_calls(self):
+        for text in ("", "\n  \t\n"):
+            with self.subTest(text=text):
+                self.assertEqual(self.transform(text), ([], []))
+        self.translator.translate.assert_not_called()
+
+    def test_preserves_all_verbs_and_the_unterminated_last_line(self):
+        nouns, verbs = self.transform(
+            "\nMädchen\tdas,  -\n\npacken, hat gepackt\nergänzen, hat ergänzt"
+        )
+        self.assertEqual(nouns, [["Mädchen", "das", "-", "en:Mädchen"]])
+        self.assertEqual(
+            verbs,
+            [
+                ["packen", "hat", "gepackt", "en:packen"],
+                ["ergänzen", "hat", "ergänzt", "en:ergänzen"],
+            ],
+        )
+        self.translator_factory.assert_called_once_with(from_lang="de", to_lang="en")
+        self.assertEqual(
+            [args.args for args in self.translator.translate.call_args_list],
+            [("Mädchen",), ("packen",), ("ergänzen",)],
+        )
