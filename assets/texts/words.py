@@ -1,5 +1,7 @@
 """Print translated noun and verb lists from a German vocabulary file.
 
+A standalone `end` line marks the end of the vocabulary list.
+
 Usage: python3 words.py path/to/post.txt
 """
 import sys
@@ -14,6 +16,8 @@ def transformToList(path):
     verbs = []
     with open(path, "r", encoding="utf-8") as source:
         for line in source:
+            if line.strip() == "end":
+                break
             words = [part.replace(",", "") for part in line.split()]
             if not words or not words[0]:
                 continue

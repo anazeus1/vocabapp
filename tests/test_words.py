@@ -36,6 +36,15 @@ class TransformToListTests(unittest.TestCase):
                 self.assertEqual(self.transform(text), ([], []))
         self.translator.translate.assert_not_called()
 
+    def test_standalone_end_marker_stops_import_without_translation(self):
+        for ending in ("end", " \tend \ngebrauchen, hat gebraucht\n"):
+            with self.subTest(ending=ending):
+                self.translator.translate.reset_mock()
+                nouns, verbs = self.transform("packen, hat gepackt\n" + ending)
+                self.assertEqual(nouns, [])
+                self.assertEqual(verbs, [["packen", "hat", "gepackt", "en:packen"]])
+                self.translator.translate.assert_called_once_with("packen")
+
     def test_preserves_all_verbs_and_the_unterminated_last_line(self):
         nouns, verbs = self.transform(
             "\nMädchen\tdas,  -\n\npacken, hat gepackt\nergänzen, hat ergänzt"
