@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import ModuleType
@@ -20,15 +21,16 @@ class TransformToListTests(unittest.TestCase):
         translate.Translator = Mock(return_value=self.translator)
         spec = importlib.util.spec_from_file_location("vocab_words_helper", HELPER)
         self.helper = importlib.util.module_from_spec(spec)
-        with patch.dict(sys.modules, {"translate": translate}):
-            spec.loader.exec_module(self.helper)
+        spec.loader.exec_module(self.helper)
+        self.translate_module = translate
         self.translator_factory = translate.Translator
 
     def transform(self, text):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "words.txt"
             source.write_text(text, encoding="utf-8")
-            return self.helper.transformToList(source)
+            with patch.dict(sys.modules, {"translate": self.translate_module}):
+                return self.helper.transformToList(source)
 
     def test_blank_input_has_no_words_or_translation_calls(self):
         for text in ("", "\n  \t\n"):
@@ -62,3 +64,25 @@ class TransformToListTests(unittest.TestCase):
             [args.args for args in self.translator.translate.call_args_list],
             [("Mädchen",), ("packen",), ("ergänzen",)],
         )
+
+
+class CommandLineTests(unittest.TestCase):
+    def run_cli(self, *args):
+        # Isolate the interpreter so the optional translator cannot be imported.
+        return subprocess.run(
+            [sys.executable, "-I", "-S", str(HELPER), *args],
+            capture_output=True,
+            text=True,
+        )
+
+    def test_help_works_without_the_translator(self):
+        result = self.run_cli("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("usage:", result.stdout)
+        self.assertIn("path", result.stdout)
+
+    def test_missing_path_shows_usage_without_the_translator(self):
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("usage:", result.stderr)
+        self.assertIn("path", result.stderr)

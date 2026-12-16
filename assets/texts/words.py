@@ -1,15 +1,13 @@
 """Print translated noun and verb lists from a German vocabulary file.
 
 A standalone `end` line marks the end of the vocabulary list.
-
-Usage: python3 words.py path/to/post.txt
 """
-import sys
-
-from translate import Translator
+import argparse
 
 
 def transformToList(path):
+    from translate import Translator
+
     translator = Translator(from_lang="de", to_lang="en")
 
     nouns = []
@@ -36,8 +34,15 @@ def convertToClass(words):
             word[3], word[0], word[1], word[2]))
 
 
-if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("usage: python3 words.py path/to/post.txt")
-    nouns, verbs = transformToList(sys.argv[1])
+def main():
+    parser = argparse.ArgumentParser(
+        description="Print translated noun and verb lists from a German vocabulary file."
+    )
+    parser.add_argument("path", help="path to the UTF-8 vocabulary list")
+    args = parser.parse_args()
+    nouns, verbs = transformToList(args.path)
     print(nouns, verbs)
+
+
+if __name__ == "__main__":
+    main()
