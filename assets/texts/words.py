@@ -40,7 +40,12 @@ def main():
     )
     parser.add_argument("path", help="path to the UTF-8 vocabulary list")
     args = parser.parse_args()
-    nouns, verbs = transformToList(args.path)
+    try:
+        nouns, verbs = transformToList(args.path)
+    except ModuleNotFoundError as error:
+        if error.name != "translate":
+            raise
+        parser.exit(1, "Missing translator. Install it with: python3 -m pip install translate\n")
     print(nouns, verbs)
 
 

@@ -86,3 +86,12 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("usage:", result.stderr)
         self.assertIn("path", result.stderr)
+
+    def test_missing_translator_explains_how_to_install_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "words.txt"
+            source.write_text("Tisch der, Tische\n", encoding="utf-8")
+            result = self.run_cli(str(source))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("python3 -m pip install translate", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
