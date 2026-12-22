@@ -215,7 +215,7 @@ class Utils {
             Lesson(
                 name: "Büro",
                 words: [
-                  Word("Workplace", "Arbeitsplatz", "der", "Arbeitsplatz..e",
+                  Word("Workplace", "Arbeitsplatz", "der", "Arbeitsplätze",
                       "Noun"),
                   Word("Screen", "Bildschirm", "der", "Bildschirme", "Noun"),
                   Word("Stamps", "Briefmarke", "die", "Briefmarken", "Noun"),
@@ -228,8 +228,8 @@ class Utils {
                   Word("Mobile phone", "Handy", "das", "Handys", "Noun"),
                   Word("Calendar", "Kalender", "der", "Kalender", "Noun"),
                   Word("Laptop", "Laptop", "der", "Laptops", "Noun"),
-                  Word("Mouse", "Maus", "die", "Maus..e", "Noun"),
-                  Word("Notebook", "Notizbuch", "das", "Notizbuch..er", "Noun"),
+                  Word("Mouse", "Maus", "die", "Mäuse", "Noun"),
+                  Word("Notebook", "Notizbuch", "das", "Notizbücher", "Noun"),
                   Word("bill", "Rechnung", "die", "Rechnungen", "Noun"),
                   Word("SMS", "SMS", "die", "SMS", "Noun"),
                   Word("pen", "Stift", "der", "Stifte", "Noun"),
@@ -577,7 +577,7 @@ class Utils {
             Lesson(
                 name: "Büro",
                 words: [
-                  Word("Workplace", "Arbeitsplatz", "der", "-..e", "Noun"),
+                  Word("Workplace", "Arbeitsplatz", "der", "Arbeitsplätze", "Noun"),
                   Word("Screen", "Bildschirm", "der", "-e", "Noun"),
                   Word("Stamps", "Briefmarke", "die", "-n", "Noun"),
                   Word("Office", "Büro", "das", "-s", "Noun"),
@@ -589,8 +589,8 @@ class Utils {
                   Word("Mobile phone", "Handy", "das", "-s", "Noun"),
                   Word("Calendar", "Kalender", "der", "-", "Noun"),
                   Word("Laptop", "Laptop", "der", "-s", "Noun"),
-                  Word("Mouse", "Maus", "die", "-..e", "Noun"),
-                  Word("Notebook", "Notizbuch", "das", "-..er", "Noun"),
+                  Word("Mouse", "Maus", "die", "Mäuse", "Noun"),
+                  Word("Notebook", "Notizbuch", "das", "Notizbücher", "Noun"),
                   Word("bill", "Rechnung", "die", "-en", "Noun"),
                   Word("SMS", "SMS", "die", "-", "Noun"),
                   Word("pen", "Stift", "der", "-e", "Noun"),
